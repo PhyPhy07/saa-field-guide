@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* base */
+  --void: #0d0618;
+  --void-deep: #070310;
+  --panel: #160c2c;
+  --panel-raised: #1d1138;
+  --paper: #f5f1ff;
+
+  /* neon accents */
+  --magenta: #ff2ec4;
+  --magenta-soft: #ff8ee0;
+  --cyan: #00f0ff;
+  --cyan-soft: #8df9ff;
+  --lime: #baff29;
+  --lime-soft: #e2ffa3;
+  --orange: #ff8a3d;
+  --orange-soft: #ffc699;
+  --violet: #a64dff;
+
+  /* text */
+  --ink: #f5f1ff;
+  --ink-dim: #b7a9e0;
+  --ink-faint: #7e6ba8;
+
+  --display: 'Baloo 2', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Consolas, monospace;
+
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--mono);
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: var(--mono);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--magenta);
+  color: var(--void);
+}
+
+/* visible focus ring everywhere, reduced motion respected */
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--magenta), var(--cyan));
+  border-radius: 8px;
+}
